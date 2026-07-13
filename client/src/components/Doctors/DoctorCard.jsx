@@ -1,6 +1,11 @@
+import { Link } from "react-router-dom";
+
 function DoctorCard({ doctor }) {
   return (
-    <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 p-5 flex flex-col items-center text-center border border-gray-100">
+    <Link
+      to={`/doctors/${doctor.id}`}
+      className="bg-white rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 ease-out p-5 flex flex-col items-center text-center border border-gray-100 hover:-translate-y-2 hover:border-purple-200 cursor-pointer"
+    >
       <img
         src={doctor.image}
         alt={doctor.name}
@@ -21,10 +26,10 @@ function DoctorCard({ doctor }) {
         {doctor.availability}
       </span>
 
-      <button className="mt-4 w-full bg-purple-600 text-white py-2 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+      <span className="mt-4 w-full bg-purple-600 text-white py-2 rounded-lg font-medium hover:bg-purple-700 transition-colors">
         Book Appointment
-      </button>
-    </div>
+      </span>
+    </Link>
   );
 }
 
