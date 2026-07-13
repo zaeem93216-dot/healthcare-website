@@ -1,122 +1,56 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from 'react';
+import ContactUs from './components/ContactUs';
+import EmergencyInfo from './components/EmergencyInfo';
+import BlogList from './components/BlogList';
+import IndividualBlog from './components/IndividualBlog';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // State controlling which page view is currently mounted on the screen
+  const [currentPage, setCurrentPage] = useState('blog-list');
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div style={{ backgroundColor: '#f4f6f9', minHeight: '100vh', paddingBottom: '40px' }}>
+      
+      {/* Dynamic Navigation Bar tracking Ahmed's Tasks */}
+      <nav style={{ backgroundColor: '#ffffff', padding: '15px 20px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'center', gap: '15px' }}>
+        <button 
+          onClick={() => setCurrentPage('blog-list')}
+          style={{ padding: '10px 15px', fontWeight: 'bold', cursor: 'pointer', border: 'none', borderRadius: '4px', backgroundColor: currentPage === 'blog-list' || currentPage === 'individual-blog' ? '#28a745' : 'transparent', color: currentPage === 'blog-list' || currentPage === 'individual-blog' ? '#fff' : '#555' }}
         >
-          Count is {count}
+          📰 Blog Listing Page
         </button>
-      </section>
+        <button 
+          onClick={() => setCurrentPage('individual-blog')}
+          style={{ padding: '10px 15px', fontWeight: 'bold', cursor: 'pointer', border: 'none', borderRadius: '4px', backgroundColor: currentPage === 'individual-blog' ? '#17a2b8' : 'transparent', color: currentPage === 'individual-blog' ? '#fff' : '#555' }}
+        >
+          📄 Individual Blog View
+        </button>
+        <button 
+          onClick={() => setCurrentPage('emergency')}
+          style={{ padding: '10px 15px', fontWeight: 'bold', cursor: 'pointer', border: 'none', borderRadius: '4px', backgroundColor: currentPage === 'emergency' ? '#dc3545' : 'transparent', color: currentPage === 'emergency' ? '#fff' : '#555' }}
+        >
+          🚨 Emergency Board
+        </button>
+        <button 
+          onClick={() => setCurrentPage('contact')}
+          style={{ padding: '10px 15px', fontWeight: 'bold', cursor: 'pointer', border: 'none', borderRadius: '4px', backgroundColor: currentPage === 'contact' ? '#007bff' : 'transparent', color: currentPage === 'contact' ? '#fff' : '#555' }}
+        >
+          ✉️ Contact Page
+        </button>
+      </nav>
 
-      <div className="ticks"></div>
+      {/* Main Content Area Routing Logic */}
+      <main>
+        {currentPage === 'contact' && <ContactUs />}
+        {currentPage === 'emergency' && <EmergencyInfo />}
+        {currentPage === 'blog-list' && <BlogList />}
+        
+        {/* Wire up the back button parameter to slide back to the list cleanly */}
+        {currentPage === 'individual-blog' && <IndividualBlog onBack={() => setCurrentPage('blog-list')} />}
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
